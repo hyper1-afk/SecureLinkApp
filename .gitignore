@@ -88,3 +88,13 @@ verify_test_user.py
 
 # Claude memory
 .claude/
+
+# Additional local secrets and data exports
+.env.*
+!.env.example
+!.env.docker.example
+*.p12
+*.pfx
+*.kdbx
+*.sql.gz
+*.dump
