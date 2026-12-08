@@ -1,11 +1,11 @@
 # SecureLink — Self-Hosted URL Security Platform
 
-SecureLink is an open-source security platform you can deploy on your own server or network. It scans URLs for phishing, malware, and other threats; monitors domain health (SSL, SPF, DMARC); checks emails for breached credentials; and ships a browser extension that auto-scans every page you visit — all pointed at your own infrastructure.
+SecureLink is a proprietary security platform available for authorized self-hosted deployments. It scans URLs for phishing, malware, and other threats; monitors domain health (SSL, SPF, DMARC); checks emails for breached credentials; and ships a browser extension that can automatically scan supported web pages — all pointed at your own infrastructure.
 
 ![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
 ![Flask](https://img.shields.io/badge/Flask-3.0-green.svg)
 ![Docker](https://img.shields.io/badge/Docker-Compose-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-yellow.svg)
+![License](https://img.shields.io/badge/License-Proprietary-yellow.svg)
 
 ---
 
@@ -40,8 +40,8 @@ The fastest path to a running instance.
 ### 1. Clone and configure
 
 ```bash
-git clone https://github.com/your-org/securelink.git
-cd securelink
+git clone https://github.com/hyper1-afk/SecureLinkApp.git
+cd SecureLinkApp
 cp .env.docker.example .env
 ```
 
@@ -172,9 +172,9 @@ Then zip the `browser-extension/` folder and sideload or publish to the Chrome W
 
 ### Which API keys do you actually need?
 
-- **Bare minimum (no external APIs):** The scanner runs on heuristics, SSL checks, DNS, and WHOIS lookups with zero external API keys. Most threats are caught without them.
-- **Recommended:** `VIRUSTOTAL_API_KEY` (free tier: 4 lookups/min) significantly improves detection.
-- **For breach checking:** `HIBP_API_KEY` — requires a paid HIBP subscription (~$4/month).
+- **Bare minimum (no external APIs):** The scanner runs on heuristics, SSL checks, DNS, and WHOIS lookups with zero external API keys. Detection coverage varies; a clean result is not a guarantee of safety.
+- **Recommended:** `VIRUSTOTAL_API_KEY` (free tier: 4 lookups/min) provides additional reputation signals.
+- **For breach checking:** `HIBP_API_KEY` — requires a paid HIBP subscription (check current provider pricing).
 - **For paid user tiers:** Stripe keys. Leave blank to run free-only mode.
 - **For social login:** Google OAuth keys.
 
@@ -202,7 +202,7 @@ nginx.conf              Sample Nginx reverse proxy config
 
 ## Upgrade / Data Migration
 
-The app runs SQLAlchemy migrations automatically on startup. New columns are added with `ADD COLUMN IF NOT EXISTS` so existing data is never lost. No manual migration steps needed for minor version upgrades.
+The app runs SQLAlchemy migrations automatically on startup. Back up the database and test upgrades in staging before applying them to production. Verify migration compatibility and recovery procedures for each release.
 
 For major version upgrades, check the `CHANGELOG.md` for any breaking schema changes before updating.
 
@@ -241,7 +241,7 @@ All endpoints accept and return JSON. Authenticated endpoints require `Authoriza
 
 ## Contributing
 
-Pull requests are welcome. For significant changes, open an issue first to discuss the approach.
+Contributions require authorization from SecureLink. For significant changes, open an issue first to discuss the approach.
 
 ```bash
 # Run locally in dev mode
@@ -252,4 +252,4 @@ FLASK_ENV=development DEBUG=true python app.py
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+Proprietary software — see [LICENSE](LICENSE) for applicable restrictions.
